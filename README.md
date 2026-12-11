@@ -19,6 +19,8 @@ lake build
 lake env lean Theorem34Endpoint.lean
 ```
 
+The standalone package imports the proof file as `IteratedIVP`. Applying the patch to AFTS installs that same file as `TimeScales.SecondOrder.IteratedIVP`.
+
 The final command checks the example and prints the axioms used by the audited declarations. The recorded audit reports only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Apply the patch to AFTS

@@ -10,7 +10,7 @@ rev = "28a1f47482f58a00d91088b7914eacc8bb51e6c1"
 
 [[lean_lib]]
 name = "IteratedIVP"
-roots = ["TimeScales.SecondOrder.IteratedIVP"]
+srcDir = "TimeScales/SecondOrder"
 
 [[lean_lib]]
 name = "Theorem34Endpoint"

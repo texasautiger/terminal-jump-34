@@ -1,5 +1,5 @@
 AFTS 28a1f47482f58a00d91088b7914eacc8bb51e6c1, Lean 4.36.0
-Checked module TimeScales.SecondOrder.IteratedIVP and importing file Theorem34Endpoint.lean.
+The AFTS patch names the proof module TimeScales.SecondOrder.IteratedIVP. The standalone package builds the same proof file as IteratedIVP and checks Theorem34Endpoint.lean.
 
 'TimeScale.SecondOrder.TerminalJump.bent_not_iterated_solution' depends on axioms: [propext,
  Classical.choice,
