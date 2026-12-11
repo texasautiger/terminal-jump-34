@@ -1,0 +1,176 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[textwidth=5.85in,textheight=8.65in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dt}{\Delta_{\T}}
+\newcommand{\dk}{\Delta_K}
+\title[Initial data at a terminal jump]{Second order initial data at a terminal jump on a time scale}
+\author{John M. Davis}
+\date{December 11, 2026}
+\hypersetup{pdfauthor={John M. Davis},pdftitle={Second order initial data at a terminal jump on a time scale}}
+\begin{document}
+\begin{abstract}
+For a regressive second order equation, Bohner and Peterson's Theorem~3.4
+allows initial data anywhere in $\T^\kappa$ and gives uniqueness on all of
+$\T$. We show that even a scalar equation imposed only where both $t$ and
+$\sigma(t)$ belong to $\T^\kappa$ has this uniqueness property if the
+velocity is continuous on $\T^\kappa$. The proof completes the velocity
+at a terminal maximum. The textbook derivative domain supplies the required
+continuity. An example on $[0,1]\cup\{2\}$ shows how uniqueness can fail
+without it.
+\end{abstract}
+\maketitle
+
+\section{The two derivative domains}
+At $t=1$ on $\T=[0,1]\cup\{2\}$, prescribing $y(1)$ and
+$y^\Delta(1)=y(2)-y(1)$ fixes $y(2)$. What determines the solution
+to the left of $1$? The answer depends on how the second derivative treats
+the velocity at $1$. This distinction arises in comparing the Chapter~3
+scalar equation in the Archive of Formalized Time Scales (AFTS) with the
+iterated derivative of Bohner and Peterson~\cite[Definition~1.27]{BP}.
+
+Write $K=\T^\kappa$, obtained by removing a left-scattered maximum if one
+exists. Let $\sigma$ and $\mu$ be the forward jump and graininess on $\T$.
+Write $w=y^{\dt}$ on $K$. For $t_0\in K$ the initial data are
+$(y(t_0),w(t_0))$. Throughout, $p,q,f$ are complex-valued and
+rd-continuous on $\T$, and the equation is regressive in the sense that
+\begin{equation}\label{reg}
+ 1-\mu(t)p(t)+\mu(t)^2q(t)\ne0 \qquad(t\in K).
+\end{equation}
+
+The textbook takes the derivative of $w$ on the time scale $K$.
+Its scalar problem asks for $y\in C^2_{\rm rd}$ satisfying
+\begin{equation}\label{book}
+ w^{\dk}+pw+qy=f\qquad\text{on }K^\kappa=(\T^\kappa)^\kappa .
+\end{equation}
+Here $y$ is delta differentiable on $\T$ with rd-continuous derivative,
+and $w$ has the corresponding regularity on $K$, in each case on the
+respective derivative domain. The existing AFTS Chapter~3 predicate
+requires $y^{\dt}$ on $K$ and imposes
+\begin{equation}\label{ambient}
+ w^{\dt}+pw+qy=f\qquad\text{on }D=\{t\in K:\sigma(t)\in K\},
+\end{equation}
+with the indicated derivatives required to exist. On $D$, the two
+derivatives of $w$ agree: $K$ and $\T$ agree near $t$, and the forward
+jump remains in $K$. Thus every solution of~\eqref{book} satisfies
+\eqref{ambient}. The possible loss of information occurs at the
+predecessor of a removed maximum.
+
+\newpage
+\section{Completing the velocity}
+\begin{theorem}\label{thm}
+Suppose $y$ and $z$ satisfy~\eqref{ambient} and their velocities are
+continuous on $K$ in its relative topology. Under~\eqref{reg}, equality
+of their initial data at any $t_0\in K$ implies $y=z$ on $\T$.
+\end{theorem}
+
+\begin{proof}
+For a solution $y$, put $g=f-pw-qy$ on $K$. We construct a velocity
+$v$ on all of $\T$ with $v=w$ on $K$ and $v^{\dt}=g$ on $K$.
+If $\T\setminus K$ is nonempty, it consists of a left-scattered
+maximum $m$. Write $r=\rho(m)$ for its immediate predecessor. Define
+the one missing value by
+\begin{equation}\label{completion}
+ v(m)=w(r)+\mu(r)g(r).
+\end{equation}
+For $t\in D$, $v$ agrees with $w$ near $t$ and at $\sigma(t)$.
+Hence $v^{\dt}(t)=w^{\dt}(t)=g(t)$ by~\eqref{ambient}.
+
+If $t\in K\setminus D$, then $\sigma(t)=m$ and $t=r$.
+The gap $(r,m)$ implies that $K$ and $\T$ have the same relative
+neighborhoods at $r$ locally. Continuity of $w$ on $K$ therefore gives
+continuity of $v$ at $r$ on $\T$. Since $r$ is right-scattered, this
+continuity and~\eqref{completion} give
+\[
+ v^{\dt}(r)=\frac{v(m)-v(r)}{\mu(r)}=g(r).
+\]
+Continuity is needed here even though the jump quotient is prescribed:
+$r$ may be left-dense.
+
+It follows that $Y=(y,v)^{\mathsf T}$ solves the companion system
+\[
+ Y^{\dt}=A Y+\binom{0}{f},\qquad
+ A=\begin{pmatrix}0&1\\-q&-p\end{pmatrix}
+ \qquad\text{on }K .
+\]
+The matrix and forcing are rd-continuous, and
+$\det(I+\mu A)=1-\mu p+\mu^2q$ is nonzero by~\eqref{reg}.
+Apply the same construction to $z$. Since $v=w$ on $K$, equality of
+the scalar initial data gives equality of the two vector initial data.
+Uniqueness for the regressive first order system~\cite[Theorem~5.8]{BP}
+gives equality of the states on $\T$. Their first coordinates give the claim.
+\end{proof}
+
+\begin{corollary}[Uniqueness in Theorem~3.4 of~\cite{BP}]\label{cor}
+Two $C^2_{\rm rd}$ solutions of~\eqref{book} with the same initial data
+at any $t_0\in K$ agree on all of $\T$.
+\end{corollary}
+\begin{proof}
+Each solution satisfies~\eqref{ambient}. Its velocity is delta
+differentiable on $K$ at every point of $K^\kappa$, hence continuous
+there relative to $K$. Any point of $K\setminus K^\kappa$ is an
+isolated maximum of $K$, where continuity is automatic. Apply
+Theorem~\ref{thm}.
+\end{proof}
+
+\newpage
+\section{Identical data at the terminal jump}
+On $\T=[0,1]\cup\{2\}$ the first derivative domain is $K=[0,1]$.
+Its maximum is left-dense, so $K^\kappa=[0,1]$, whereas
+$D=[0,1)$. Take $p=q=f=0$ and compare the zero solution with
+\[
+ y(t)=\begin{cases}t-1,&0\le t\le1,\\0,&t=2.\end{cases}
+\]
+On $[0,1)$ we have $w=1$ and $w^{\dt}=0$. At $1$, continuity of
+$y$ on $\T$ and $\sigma(1)=2$ give $w(1)=y(2)-y(1)=0$. Thus
+$y$ satisfies~\eqref{ambient}, and its initial data at $1$ are
+$(0,0)$, although $y(0)=-1$.
+
+The velocity has left limit $1$ at $1$ and value $0$ there.
+On $K$, the forward jump at $1$ is $1$ itself. The derivative
+$w^{\dk}(1)$ would therefore require differentiability from the left
+and, in particular, continuity. This excludes $y$ from the solution
+class of~\eqref{book}. It also identifies the step in the companion
+argument that fails for this example: assigning a velocity at $2$
+can prescribe a jump quotient at $1$, but cannot restore continuity
+at $1$.
+
+\section{Formal verification and scope}
+\begingroup\raggedright
+Lean 4.36.0 checked the accompanying module
+\texttt{TimeScales.SecondOrder.IteratedIVP} and the example in
+\texttt{Theorem34Endpoint.lean} against AFTS revision
+\href{https://github.com/timescales-lean/TimeScales/tree/28a1f47482f58a00d91088b7914eacc8bb51e6c1}{\texttt{28a1f474}}~\cite{AFTS}.
+The module adds \texttt{IsIteratedSolution} using the library's
+\texttt{IsCrdDelta2} and \texttt{iterDeltaDeriv}. Lean checked that
+this predicate implies the Chapter~3 predicate and continuity of the
+velocity on $K$. It checked Theorem~\ref{thm} and Corollary~\ref{cor}
+under the respective names
+\begin{center}\small\ttfamily
+IsSolution.eqOn\_of\_initial\_of\_continuousVelocity\\
+IsIteratedSolution.eqOn\_of\_initial
+\end{center}
+in the namespace \texttt{TimeScale.SecondOrder}. For the displayed time
+scale, Lean checked nonuniqueness for~\eqref{ambient}, failure of
+velocity continuity, and exclusion of the displayed function from
+\eqref{book}. The axiom audit for the main declarations reports only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The formal result for~\eqref{book} is uniqueness conditional on two
+solutions being given. Existence for prescribed data in this corrected
+class remains outside the formalization.
+
+\par\endgroup
+\subsection*{Acknowledgment} OpenAI Codex assisted in developing the proofs,
+checking the Lean formalizations, and drafting this note.
+\begin{thebibliography}{2}\raggedright
+\bibitem{BP} M. Bohner and A. Peterson, \emph{Dynamic Equations on Time
+Scales: An Introduction with Applications}, Birkh\"auser, Boston, 2001.
+\bibitem{AFTS} Archive of Formalized Time Scales,
+\href{https://github.com/timescales-lean/TimeScales/tree/28a1f47482f58a00d91088b7914eacc8bb51e6c1}{\emph{TimeScales}},
+revision \texttt{28a1f474}, modules \texttt{Taylor} and \texttt{SecondOrder.SecondOrder}.
+\end{thebibliography}
+\end{document}

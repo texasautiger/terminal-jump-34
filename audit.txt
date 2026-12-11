@@ -1,0 +1,13 @@
+AFTS 28a1f47482f58a00d91088b7914eacc8bb51e6c1, Lean 4.36.0
+Checked module TimeScales.SecondOrder.IteratedIVP and importing file Theorem34Endpoint.lean.
+
+'TimeScale.SecondOrder.TerminalJump.bent_not_iterated_solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TimeScale.SecondOrder.IsIteratedSolution.toIsSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.SecondOrder.IsIteratedSolution.continuousVelocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.SecondOrder.IsSolution.eqOn_of_initial_of_continuousVelocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TimeScale.SecondOrder.IsIteratedSolution.eqOn_of_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+
